@@ -17,15 +17,43 @@
       var c = document.createElement('canvas');
       c.width = 512; c.height = 512;
       var ctx = c.getContext('2d');
-      var g = ctx.createLinearGradient(0, 0, 512, 512);
-      g.addColorStop(0, '#ffeef5');
-      g.addColorStop(1, '#ffd1e3');
-      ctx.fillStyle = g;
+
+      // 파스텔 핑크 배경
+      var bg = ctx.createLinearGradient(0, 0, 512, 512);
+      bg.addColorStop(0, '#ffeef5');
+      bg.addColorStop(1, '#ffd1e3');
+      ctx.fillStyle = bg;
       ctx.fillRect(0, 0, 512, 512);
-      ctx.font = '270px "Apple Color Emoji", "Segoe UI Emoji", sans-serif';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText('🩷', 256, 272);
+
+      // 🩷 분홍 하트 그라데이션 & 그림자
+      ctx.save();
+      ctx.shadowColor = 'rgba(236, 72, 153, 0.25)';
+      ctx.shadowBlur = 24;
+      ctx.shadowOffsetY = 12;
+
+      var hg = ctx.createLinearGradient(120, 110, 390, 400);
+      hg.addColorStop(0, '#ff85b3');
+      hg.addColorStop(1, '#f43f8e');
+      ctx.fillStyle = hg;
+
+      ctx.beginPath();
+      ctx.moveTo(256, 398);
+      ctx.bezierCurveTo(256, 398, 108, 302, 108, 196);
+      ctx.bezierCurveTo(108, 134, 158, 104, 204, 104);
+      ctx.bezierCurveTo(234, 104, 250, 124, 256, 140);
+      ctx.bezierCurveTo(262, 124, 278, 104, 308, 104);
+      ctx.bezierCurveTo(354, 104, 404, 134, 404, 196);
+      ctx.bezierCurveTo(404, 302, 256, 398, 256, 398);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+
+      // 🩷 하트 왼쪽 상단 광택 하이라이트
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.48)';
+      ctx.beginPath();
+      ctx.ellipse(174, 174, 17, 32, -0.52, 0, Math.PI * 2);
+      ctx.fill();
+
       document.getElementById('appIcon').href = c.toDataURL('image/png');
     })();
   </script>
